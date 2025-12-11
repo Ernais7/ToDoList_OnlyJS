@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+<script>
+  var fruits = ['Apple', 'Banana', 'Strawberry', 'Orange'];
+
+  var newSection = document.createElement('section');
+  var newInput = document.createElement('div');
+  newInput.id = 'newInput';
+  var newButton = document.createElement("div");
+
+  var textInput = '<input type="text" id="input" name="input" value="">';
+  newInput.innerHTML = textInput;
+
+  var textButton = '<button type="button" id="bouton" onclick="ajout()">Ajouter</button>'
+  newButton.innerHTML = textButton;
+
+  newSection.appendChild(newInput); 
+  newSection.appendChild(newButton);
+  document.body.appendChild(newSection);
+
+  function ajout(){
+    var saisie = document.getElementById('input').value;
+
+    if(saisie){
+      var elError = document.getElementById('error');
+      if(elError){
+        elError.remove();
+      }
+      
+      var index = fruits.indexOf(saisie);
+     
+      if(index != -1){
+        alert('Attention le nom du fruit existe déjà dans le tableau');
+      }else{
+        //ajouter dans le tableau
+        fruits.push(saisie);
+        document.getElementById('input').value = "";
+        maj();
+      }
+
+    }else{
+      //message d'erreur
+      var error = document.createElement("p");
+      error.id = 'error';
+      texte = document.createTextNode('Veuillez saisir un fruit');
+      error.appendChild(texte);
+      error.style.color ='red';
+      error.style.textTransform = 'uppercase';
+
+      var divInput = document.getElementById('newInput');
+      divInput.appendChild(error);
+    }
+
+   
+  }
+
+
+  function maj(){
+    var el = document.getElementById('tableau');
+    el.remove();
+    tableau();
+  }
+
+  function tableau(){
+
+    var newDiv = document.createElement('div');
+    newDiv.id = 'tableau';
+
+
+    if(fruits.length === 0){
+      var vide = document.createElement('p');
+      vide.id = "vide";
+      vide.style.color = 'orange';
+      texte = document.createTextNode('Votre tableau est vide, Veuillez saisir un fruit');
+      vide.appendChild(texte);
+      document.body.appendChild(vide);
+
+    }else{
+      var vide = document.getElementById('vide');
+      if(vide){
+        vide.remove();
+      }
+
+      //Parcours le tableau fruits
+      fruits.forEach(function(item, index, array){
+          var newPara = document.createElement('p');
+
+          var texte = document.createTextNode(index+"- fruit : "+item);
+          newPara.appendChild(texte);
+
+          newDiv.appendChild(newPara);
+
+          var pSuppr = document.createElement('p'); 
+          var texteSuppr = '<span onclick="supprimer('+index+')">Supprimer</span>';
+          pSuppr.innerHTML = texteSuppr;
+          newDiv.appendChild(pSuppr);
+      });
+    }
+      document.body.appendChild(newDiv);
+    
+
+  }
+
+
+  function supprimer(position){
+    fruits.splice(position, 1);
+    maj();
+  }
+
+  tableau();
+
+</script>
+  
+</body>
+</html>
